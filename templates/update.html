@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block body %}
+    <main>
+    <div class="form">
+        <h3 class="todo-heading">Update Todo</h3>
+        <form action="/update/{{todo.sno}}" method="post">
+          <label for="todo-title" id="title-label">Title</label>
+          <br />
+          <input
+            type="text"
+            name="todo-title"
+            placeholder="Type your todo title here"
+            id="todo-title"
+            oninput="limitTitleWords(this)"
+            value ="{{todo.title}}"
+            required
+          />
+          <span id="title-warning" style="color: red"></span>
+          <br />
+          <label for="todo-desc" id="desc-label">Description</label>
+          <br />
+          <input
+            type="text"
+            name="todo-desc"
+            placeholder="Type your todo description here"
+            id="todo-desc"
+            value ="{{todo.desc}}"
+            required
+          ></input>
+          <span id="desc-warning" style="color: red"></span>
+          <button type="submit" id="todo-submit">update</button>
+        </form>
+      </div>
+      </main>
+{% endblock body %}

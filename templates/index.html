@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    
+    <main>
+      <div class="form">
+        <h3 class="todo-heading">Add a Todo</h3>
+        <form action="/" method="post">
+          <label for="todo-title" id="title-label">Title</label>
+          <br />
+          <input
+            type="text"
+            name="todo-title"
+            placeholder="Type your todo title here"
+            id="todo-title"
+            oninput="limitTitleWords(this)"
+            required
+          />
+          <span id="title-warning" style="color: red"></span>
+          <br />
+          <label for="todo-desc" id="desc-label">Description</label>
+          <br />
+          <textarea
+            type="text"
+            name="todo-desc"
+            placeholder="Type your todo description here"
+            id="todo-desc"
+            required
+          ></textarea>
+          <span id="desc-warning" style="color: red"></span>
+          <button type="submit" id="todo-submit">create</button>
+        </form>
+      </div>
+      <br>
+      <div class="todo-table" id="todosContainer">
+        <h3 class="todo-heading2">Your Todos</h3>
+        
+          {% if alltodo|length == 0 %}
+          <div class="empty-todo" id="noTodosMsg"> No To-dos found. Please add your first todo.</div>
+          {% else %}
+          <table id="todosTable">
+          <thead>
+            <tr>
+              <th scope="col" >SNo</th>
+              <th scope="col" >Title</th>
+              <th scope="col" >Description</th>
+              <th scope="col" >Date</th>
+              <th scope="col" colspan="2" class="modify-buttons">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for todo in alltodo %}
+            <tr>
+                <th scope="row">{{ loop.index }}</th>
+              <td>{{ todo.title }}</td>
+              <td>{{ todo.desc }}</td>
+              <td>{{ todo.date_created }}</td>
+              <td class="modify-buttons"><a href="/delete/{{todo.sno}}" type="button" data-sno="{{todo.sno}}" class="delete-btn modifying-tools">delete</a></td>
+              <td class="modify-buttons"><a href="/update/{{todo.sno}}" type="button" class="modifying-tools">update</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </main>
+    
+{% endblock body %}

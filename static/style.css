@@ -1,0 +1,137 @@
+* {
+  margin: 0px;
+  padding: 0 px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+header {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  width: 100vw;
+  padding: 10px;
+  background-color: rgb(187, 187, 187);
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+.search-tool {
+  position: relative;
+  left: 850px;
+}
+
+#search-button {
+  color: white;
+  background-color: black;
+  border: 1px solid white;
+}
+
+main {
+  position: relative;
+  margin: 50px;
+  text-align: left;
+}
+
+.todo-heading {
+  font-weight: normal;
+  font-size: 25px;
+}
+#todo-title{
+  font-size: 20px;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+#todo-desc {
+  font-size: 20px;
+  width: 100%;
+  /* height: 100px; */
+  /* min-height: 100px; */
+  resize: none;
+  overflow: hidden;
+  padding: 10px;
+  line-height: 1.5;
+}
+#title-label {
+  font-size: 20px;
+  display: flex;
+  position: relative;
+  /* right: 255px; */
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+#desc-label {
+  font-size: 20px;
+  display: flex;
+  position: relative;
+  /* right: 226px; */
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+#todo-submit {
+  width: 60px;
+  height: 30px;
+  font-size: 16px;
+  float: right;
+  color: white;
+  background-color: black;
+  border: 1px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  margin-top: 5px;
+}
+
+.todo-heading2 {
+  font-weight: normal;
+  font-size: 25px;
+  position: relative;
+  top: 25px;
+}
+
+table {
+  border-collapse: collapse;
+  /* width: 100%; */
+}
+
+th, td {
+  position: relative;
+  top: 30px;
+  padding: 20px 100px 0px 0px;
+  width: 155px;
+  /* border-bottom: 1px solid rgb(187, 187, 187); */
+  /* padding: 8px; */
+  text-align: center;
+}
+
+.empty-todo {
+  color: white;
+  background-color: rgb(187, 187, 187);
+  font-size: 20px;
+  margin-top: 30px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modifying-tools {
+  color: white;
+  background-color: black;
+  border: 1px solid white;
+  /* width: 30px;
+  height: 10px; */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  padding: 5px 10px 5px 10px;
+  margin: 0px;
+}
+
+.modify-buttons {
+  width: 50px;
+  padding: 20px 0px 0px 0px;
+}
